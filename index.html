@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egyéni fejlesztési terv - Sablon</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #f5f6fa;
+            --border-color: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .header-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        .btn-success {
+            background-color: #27ae60;
+        }
+
+        .btn-success:hover {
+            background-color: #219150;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #ecf0f1;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .action-row input,
+        .action-row textarea,
+        .evaluation-section textarea {
+            width: 100%;
+            border: 1px solid #eee;
+            padding: 5px;
+            font-family: inherit;
+            resize: vertical;
+            box-sizing: border-box;
+            /* Fix sizing */
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 5px;
+            border: 1px solid var(--accent-color);
+            border-radius: 4px;
+            background-color: #f0f8ff;
+        }
+
+        .actions-cell {
+            text-align: center;
+            width: 50px;
+        }
+
+        .button-bar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            text-align: left;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 0;
+                width: 100%;
+                max-width: none;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            select {
+                display: none;
+            }
+
+            input,
+            textarea {
+                border: none;
+                padding: 0;
+                resize: none;
+            }
+
+            .header-grid {
+                border: none;
+                padding: 0;
+                background: none;
+                display: block;
+                /* Stack in print if needed, or keep grid */
+            }
+
+            .form-group {
+                page-break-inside: avoid;
+            }
+
+            th {
+                background-color: #eee !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        .signature-section {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            page-break-inside: avoid;
+        }
+
+        .signature-box {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .signature-line {
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            padding-top: 5px;
+            font-weight: 600;
+        }
+
+        @media print {
+            .signature-section {
+                display: grid !important;
+                /* Ensure it shows in print */
+                margin-top: 80px;
+                /* More space for print */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 contenteditable="true">Egyéni fejlesztési terv</h1>
+
+        <div class="header-grid">
+            <div class="form-group">
+                <label>Tanuló neve:</label>
+                <input type="text" placeholder="Tanuló neve">
+            </div>
+            <div class="form-group">
+                <label>Osztály:</label>
+                <input type="text" placeholder="Osztály">
+            </div>
+            <div class="form-group">
+                <label>Tantárgy:</label>
+                <input type="text" placeholder="Tantárgy">
+            </div>
+            <div class="form-group">
+                <label>Tanév:</label>
+                <input type="text" placeholder="20__/20__">
+            </div>
+            <div class="form-group">
+                <label>Időtartam:</label>
+                <input type="text" placeholder="Pl. Szeptember - Január">
+            </div>
+            <div class="form-group">
+                <label>Készítette:</label>
+                <input type="text" placeholder="Pedagógus neve">
+            </div>
+            <div class="form-group">
+                <label>Fejlesztést végző pedagógus neve:</label>
+                <input type="text" placeholder="Pedagógus neve">
+            </div>
+            <div class="form-group">
+                <label>Fejlesztés időpontja:</label>
+                <input type="text" placeholder="Időpont">
+            </div>
+            <div class="form-group">
+                <label>Dátum:</label>
+                <input type="date">
+            </div>
+            <div class="form-group" style="grid-column: span 2">
+                <label>Fejlesztés oka / SNI típusa:</label>
+                <input type="text" placeholder="Pl. SNI, BTMN, vagy egyéb ok">
+            </div>
+        </div>
+
+        <div class="controls no-print"
+            style="margin-bottom: 15px; background: #fff3cd; padding: 10px; border-radius: 4px; border: 1px solid #ffeeba;">
+            <strong>Súgó:</strong> Válasszon a legördülő listákból a mondatok beszúrásához! A szövegdobozok tartalma
+            szabadon szerkeszthető.
+        </div>
+
+        <h2 class="section-title">Fejlesztési terv</h2>
+        <table id="planTable">
+            <thead>
+                <tr>
+                    <th style="width: 30%">Fejlesztési célok</th>
+                    <th style="width: 35%">Intézkedések / Módszerek</th>
+                    <th style="width: 30%">A tanuló feladatai</th>
+                    <th class="no-print"></th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Rows will be added here -->
+            </tbody>
+        </table>
+
+        <div class="no-print" style="text-align: center; margin-bottom: 40px;">
+            <button onclick="addNewRow()">+ Új sor hozzáadása</button>
+        </div>
+
+        <h2 class="section-title">A szülő / gondviselő szerepe</h2>
+        <div class="form-group">
+            <textarea id="parentRole" rows="6">A szülő vállalja, hogy:
+
+• figyelemmel kíséri a tanuló felkészülését,
+• biztosítja az otthoni tanulás feltételeit,
+• kapcsolatot tart a pedagógussal.</textarea>
+        </div>
+
+        <h2 class="section-title">Az elvégzett feladatok</h2>
+        <div class="form-group">
+            <textarea id="completedTasks" rows="6" placeholder="Az elvégzett feladatok leírása..."></textarea>
+        </div>
+
+        <h2 class="section-title">Értékelés / Eredmény</h2>
+        <div class="evaluation-section">
+            <div class="form-group">
+                <label class="no-print">Válasszon értékelő mondatot:</label>
+                <select id="evalSelect" class="no-print" onchange="addEvaluation(this.value)">
+                    <option value="">-- Válasszon értékelést --</option>
+                </select>
+                <textarea id="evalText" rows="6" placeholder="Az értékelés szövege ide kerül..."></textarea>
+            </div>
+        </div>
+
+        <div class="signature-section">
+            <div class="signature-box">
+                <div class="signature-line">Pedagógus aláírása</div>
+            </div>
+            <div class="signature-box">
+                <div class="signature-line">Fejlesztést végző pedagógus aláírása</div>
+            </div>
+            <div class="signature-box">
+                <div class="signature-line">Szülő / Gondviselő aláírása</div>
+            </div>
+            <div class="signature-box">
+                <div class="signature-line">Tanuló aláírása</div>
+            </div>
+        </div>
+
+        <div class="button-bar no-print">
+            <button class="btn-secondary" onclick="window.print()">🖨️ Nyomtatás / PDF</button>
+            <button class="btn-success" onclick="downloadHTML()">💾 Letöltés szerkeszthető fájlként</button>
+        </div>
+    </div>
+
+    <script>
+        // Mondatbank adatbázis
+        const sentenceBank = {
+            sni: {
+                label: "SNI Tanulók (Sajátos Nevelési Igény)",
+                goals: [
+                    "Alapfogalmak felismerése tanári segítséggel.",
+                    "Rövid, egyszerűsített szöveghez kapcsolódó kérdések 50%-os megoldása.",
+                    "A tanuló aktivitásának növelése a tanórákon.",
+                    "Önállóság növelése a feladatmegoldásban.",
+                    "Szövegértési kompetencia fejlesztése auditív módon.",
+                    "A figyelemkoncentráció időtartamának fokozatos növelése (min. 15-20 perc).",
+                    "A tantárgyi szakszavak passzív ismeretének bővítése, jelentésük megértése.",
+                    "Egyszerű ok-okozati összefüggések meglátása és megfogalmazása."
+                ],
+                methods: [
+                    "A tananyag feldolgozása egyszerűsített formában, vizuális segédletek (ábrák, elmetérkép) alkalmazásával történik.",
+                    "A pedagógus irányított segédkérdésekkel és többletidő biztosításával segíti a tanuló munkáját.",
+                    "A számonkérés elsősorban szóbeli formában valósul meg, a hibázás lehetőségét minimalizálva.",
+                    "Kiegészítendő vázlat (hézagos szöveg) használata a jegyzetelés megkönnyítésére.",
+                    "A kötelező olvasmányok feldolgozása hangoskönyv vagy filmes adaptáció segítségével is támogatott.",
+                    "IKT eszközök (tablet, laptop, digitális tábla) bevonása a motiváció fenntartására.",
+                    "Memóriát segítő eszközök (lexikon, képletgyűjtemény, szótár) használatának engedélyezése.",
+                    "A feladatok elvégzésére biztosított időkeret rugalmas kezelése (többletidő)."
+                ],
+                evaluation: [
+                    "Az alapfogalmak felismerésében mérsékelt, de kimutatható fejlődés tapasztalható.",
+                    "A tanuló szövegértési teljesítménye javult, a segítséget igényli és elfogadja.",
+                    "A fejlesztési időszak során a tanuló együttműködő volt, bátrabban jelentkezik.",
+                    "A tanuló a képességeihez mérten önállóbbá vált, de a fejlesztés folytatása indokolt.",
+                    "A történetek tartalmát szóban képes felidézni, az érdeklődése nőtt.",
+                    "A tanuló figyelme tartósabbá vált, kevesebb terelést igényel a feladatvégzés során.",
+                    "A szakszavak felismerése biztosabb, a passzív szókincs bővült.",
+                    "Az összefüggések felismerésében önállóbbá vált, de a következtetések levonása még segítséget igényel."
+                ]
+            },
+            normal: {
+                label: "Nem SNI Tanulók",
+                goals: [
+                    "Az alapfogalmak biztos elsajátítása és alkalmazása.",
+                    "Rövid szöveghez kapcsolódó kérdések 60%-ának önálló megoldása.",
+                    "A tanuló felkészültségének javítása.",
+                    "A szóbeli kifejezőkészség javítása.",
+                    "Rendszeres otthoni készülés kialakítása.",
+                    "A szövegekben a lényeges információk önálló elkülönítése (lényeglátás).",
+                    "Az írásbeli munkák helyesírási színvonalának és külalakjának javítása.",
+                    "A rendszeres, napi szintű otthoni tanulás rutinjának kialakítása."
+                ],
+                methods: [
+                    "A tanuló heti rendszerességgel felzárkóztató foglalkozáson vesz részt (vagy korrepetálásra jár).",
+                    "A pedagógus célzott, rövid gyakorlófeladatokat biztosít (differenciált házi feladat).",
+                    "A számonkérés kisebb egységekben, előre jelzett módon (pl. röpdolgozat) történik.",
+                    "A tanuló szóbeli felelet vagy kiselőadás keretében ad számot tudásáról a javítás érdekében.",
+                    "Szigorított füzet- és házi feladat ellenőrzés, szükség esetén szülői aláírás kérése.",
+                    "A vázlatírás és jegyzetelés technikájának célzott gyakoroltatása órán.",
+                    "Szorgalmi feladatok lehetőségének biztosítása a jobb érdemjegy érdekében.",
+                    "Témakör végi javító dolgozat lehetőségének biztosítása egyeztetett időpontban."
+                ],
+                evaluation: [
+                    "A tananyag alapvető elemeinek ismeretében határozott előrelépés tapasztalható.",
+                    "A szövegértési feladatok megoldása javult, a hiányosságok csökkentek.",
+                    "A tanuló felkészültebben vesz részt az órákon, a jegyei javuló tendenciát mutatnak.",
+                    "A tanuló szóbeli teljesítménye javult, kommunikációja választékosabbá vált.",
+                    "A tanuló a házi feladatait rendszeresebben készíti el, hozzáállása pozitív irányba változott.",
+                    "A tanuló képessé vált a lényegkiemelésre, vázlatai használhatóak.",
+                    "Írásbeli munkái igényesebbek, a helyesírási hibák száma csökkent.",
+                    "A tanulási morál javult, a hiánypótlásokat határidőre elvégezte."
+                ]
+            }
+        };
+
+        function populateSelect(selectElement, optionsType) {
+            // SNI Group
+            const groupSni = document.createElement('optgroup');
+            groupSni.label = sentenceBank.sni.label;
+            sentenceBank.sni[optionsType].forEach(text => {
+                const opt = document.createElement('option');
+                opt.value = text;
+                opt.textContent = text.substring(0, 60) + (text.length > 60 ? '...' : '');
+                opt.title = text;
+                groupSni.appendChild(opt);
+            });
+            selectElement.appendChild(groupSni);
+
+            // Normal Group
+            const groupNorm = document.createElement('optgroup');
+            groupNorm.label = sentenceBank.normal.label;
+            sentenceBank.normal[optionsType].forEach(text => {
+                const opt = document.createElement('option');
+                opt.value = text;
+                opt.textContent = text.substring(0, 60) + (text.length > 60 ? '...' : '');
+                opt.title = text;
+                groupNorm.appendChild(opt);
+            });
+            selectElement.appendChild(groupNorm);
+        }
+
+        function createSelect(optionsType) {
+            const select = document.createElement('select');
+            select.innerHTML = '<option value="">-- Válasszon a listából --</option>';
+            populateSelect(select, optionsType);
+            return select;
+        }
+
+        function addNewRow() {
+            const tbody = document.getElementById('tableBody');
+            const row = document.createElement('tr');
+            row.className = 'action-row';
+
+            // Goals Cell
+            const tdGoal = document.createElement('td');
+            const selGoal = createSelect('goals');
+            const txtGoal = document.createElement('textarea');
+            txtGoal.rows = 4;
+            selGoal.onchange = function () { if (this.value) txtGoal.value = this.value; };
+            tdGoal.appendChild(selGoal);
+            tdGoal.appendChild(txtGoal);
+            row.appendChild(tdGoal);
+
+            // Methods Cell
+            const tdMethod = document.createElement('td');
+            const selMethod = createSelect('methods');
+            const txtMethod = document.createElement('textarea');
+            txtMethod.rows = 4;
+            selMethod.onchange = function () { if (this.value) txtMethod.value = this.value; };
+            tdMethod.appendChild(selMethod);
+            tdMethod.appendChild(txtMethod);
+            row.appendChild(tdMethod);
+
+            // Student Tasks Cell
+            const tdTasks = document.createElement('td');
+            const txtTasks = document.createElement('textarea');
+            txtTasks.rows = 4;
+            // Default text
+            txtTasks.value = "• részt vesz a megbeszélt foglalkozásokon,\n• elkészíti a kijelölt feladatokat,\n• együttműködik a pedagógussal.";
+            tdTasks.appendChild(txtTasks);
+            row.appendChild(tdTasks);
+
+            // Delete Button
+            const tdAction = document.createElement('td');
+            tdAction.className = 'actions-cell no-print';
+            const btnDelete = document.createElement('button');
+            btnDelete.textContent = '❌';
+            btnDelete.className = 'btn-danger';
+            btnDelete.onclick = function () { row.remove(); };
+            tdAction.appendChild(btnDelete);
+            row.appendChild(tdAction);
+
+            tbody.appendChild(row);
+        }
+
+        function addEvaluation(text) {
+            const txtArea = document.getElementById('evalText');
+            if (text) {
+                // Append or replace? Let's append with newline if not empty
+                if (txtArea.value.trim() !== "") {
+                    txtArea.value += "\n" + text;
+                } else {
+                    txtArea.value = text;
+                }
+            }
+        }
+
+        function downloadHTML() {
+            // 1. Update all input/textarea DOM attributes with their current JS values
+            // so they are saved in the downloaded file.
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.setAttribute('value', input.value);
+            });
+
+            const textareas = document.querySelectorAll('textarea');
+            textareas.forEach(textarea => {
+                textarea.innerHTML = textarea.value;
+            });
+
+            const selects = document.querySelectorAll('select');
+            selects.forEach(select => {
+                const options = select.querySelectorAll('option');
+                options.forEach(opt => {
+                    if (opt.value === select.value) {
+                        opt.setAttribute('selected', 'selected');
+                    } else {
+                        opt.removeAttribute('selected');
+                    }
+                });
+            });
+
+            // 2. Create blob object
+            const htmlContent = "<!DOCTYPE html>\n<html lang='hu'>" + document.documentElement.innerHTML + "</html>";
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+
+            // 3. Trigger download
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'Egyeni_Fejlesztesi_Terv_' + new Date().toISOString().slice(0, 10) + '.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // Initialize
+        window.onload = function () {
+            // Populate Evaluation Select
+            populateSelect(document.getElementById('evalSelect'), 'evaluation');
+
+            // Add initial row
+            addNewRow();
+        };
+
+    </script>
+
+</body>
+
+</html>
